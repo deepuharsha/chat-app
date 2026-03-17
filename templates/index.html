@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat App</title>
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+</head>
+<body>
+
+<h2>Chat App</h2>
+
+<input type="text" id="name" placeholder="Your Name"><br><br>
+
+<div id="chat" style="height:300px;border:1px solid black;overflow:auto;"></div>
+
+<input type="text" id="msg" placeholder="Type message">
+<button onclick="sendMsg()">Send</button>
+
+<script>
+var socket = io();
+
+function sendMsg() {
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("msg").value;
+
+    socket.send({name: name, msg: msg});
+    document.getElementById("msg").value = "";
+}
+
+socket.on("message", function(data){
+    let chat = document.getElementById("chat");
+    chat.innerHTML += "<p><b>" + data.name + ":</b> " + data.msg + "</p>";
+});
+</script>
+
+</body>
+</html>
